@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>احفاد سعد الجمل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" href="346869508_927648364997243_5728841877198826697_n-removebg-preview.png">
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container">
+            <div class="logo-container">
+                <img src="346869508_927648364997243_5728841877198826697_n-removebg-preview.png" alt="شعار متجر المكسرات" class="logo">
+                <div class="logo-text">
+                    <h1>مكسرات احفاد سعد الجمل </h1>
+                    <p class="slogan">كل الي نفسك فيه عندنا</p>
+                </div>
+            </div>
+            <br>
+            <div class="header-contact">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>0123456789</span>
+                    <i class="fas fa-clock"></i>
+                    <span>يومياً من 9ص إلى 11م</span>
+                </div>
+
+            </div>
+        </div>
+    </header>
+<hr>
+    <!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <!-- Hamburger Button -->
+        <button class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars" id="menuIcon"></i>
+        </button>
+        
+        <!-- Navigation Links -->
+        <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="filterProducts('الكل')">الرئيسية</a></li>
+    <li><a href="#" onclick="filterProducts('كل المنتجات')">كل المنتجات</a></li>
+            <li><a href="#" onclick="filterProducts('المكسرات')">المكسرات</a></li>
+            <li><a href="#" onclick="filterProducts('ياميش')">ياميش</a></li>
+            <li><a href="#" onclick="filterProducts('التمور')">التمور</a></li>
+            <li><a href="#" onclick="filterProducts('المقرمشات')">المقرمشات</a></li>
+            <li><a href="#" onclick="filterProducts('الحلويات')">الحلويات</a></li>
+        </ul>
+
+        
+        <!-- Cart Icon
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </div>-->
+    </div> 
+</nav>
+<!-- أضف هذا داخل الـ navbar أو في مكان مناسب -->
+<div class="search-container">
+    <input type="text" id="searchInput" placeholder="ابحث عن منتجات..." oninput="liveSearch()">
+    <i class="fas fa-search"></i>
+</div>
+
+
+        <!-- Floating Cart Button -->
+    <div class="floating-cart" onclick="toggleCart()">
+        <div class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <h2 class="section-title">الأصناف</h2>
+            <div class="products-grid" id="products">
+                <!-- سيتم تعبئتها بالجافاسكريبت -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-basket"></i> سلة التسوق</h3>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-body">
+            <ul class="cart-items" id="cart-items"></ul>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span id="cart-total">0</span> جنيه
+            </div>
+            <button class="checkout-btn" onclick="sendOrder()">
+                <i class="fab fa-whatsapp"></i> إتمام الطلب
+            </button>
+        </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div class="modal" id="customer-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2><i class="fas fa-user-edit"></i> أكمل بياناتك</h2>
+            <form id="customer-form" onsubmit="submitForm(event)">
+                <div class="form-group">
+                    <label for="name"><i class="fas fa-user"></i> الاسم بالكامل:</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone"><i class="fas fa-mobile-alt"></i> رقم الهاتف:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address"><i class="fas fa-map-marker-alt"></i> العنوان:</label>
+                    <textarea id="address" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="notes"><i class="fas fa-sticky-note"></i> ملاحظات:</label>
+                    <textarea id="notes" rows="2"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fab fa-whatsapp"></i> تأكيد الطلب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#">منتجاتنا</a></li>
+                    <li><a href="#">عن المتجر</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>اتصل بنا</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> 03 5803595</li>
+                    <li><i class="fas fa-envelope"></i> info@nutsstore.com</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>تابعنا</h4>
+                <div class="social-links">
+                    <a class="fac" href="https://www.facebook.com/a7fadsaadelgamal/?locale=ar_AR" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a class="in" href="https://www.instagram.com/a7fadsaadelgamal/?hl=ar" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a class="wa" href="https://api.whatsapp.com/send/?phone=2001210287048&text&type=phone_number&app_absent=0" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+  <div style="max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 30px; text-align: center;">
+
+    <!-- الخريطة 1 -->
+    <div style="flex: 1 1 300px;">
+      <h4>فرع 1 - الرئيسى المندرة </h4>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6819.955029282162!2d30.01582722430957!3d31.27671717580342!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5d1de00938e3b%3A0x61f5f9d9362f8637!2z2KPYrdmB2KfYryDYs9i52K8g2KfZhNis2YXZhCDZhNmE2YXZg9iz2LHYp9iq!5e0!3m2!1sar!2seg!4v1754153434819!5m2!1sar!2seg"
+        width="100%" height="200" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <!-- الخريطة 2 -->
+    <div style="flex: 1 1 300px;">
+      <h4>فرع 2 - ميامي</h4>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d852.5565161299571!2d30.000285860786597!3d31.269841508840553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f5d1ba86a9b28f%3A0xba50609982e36289!2z2KfYrdmB2KfYryDYs9i52K8g2KfZhNis2YXZhCDZhNmE2YXZg9iz2LHYp9iq!5e0!3m2!1sar!2seg!4v1754153802242!5m2!1sar!2seg"
+        width="100%" height="200" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <!-- الخريطة 3 -->
+    <div style="flex: 1 1 300px;">
+      <h4>فرع 3 - سموحة</h4>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d213.24299752773257!2d29.939231090247645!3d31.223833305628897!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1z2LPZhdmI2K3YqSA6INin2YTZhtmC2YQg2YjYp9mE2YfZhtiv2LPYqSDZg9mF2KjZiNmG2K8g2YHYp9mE2YjYsdmKKCDYp9mE2LrZhtmK2YXZiikg2KfZhdin2YUg2YPYsdmK2LPYqtin2YQg2LnYtdmB2YjYsSDYqNis2YjYp9ixINix2YrZg9in!5e0!3m2!1sar!2seg!4v1754154751392!5m2!1sar!2seg"
+        width="100%" height="200" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+  </div>
+
+
+  <div style="margin-top: 20px; font-size: 0.9em; text-align: center;" class="footer-section">
+    <p>© 2025 جميع الحقوق محفوظة - <strong>احفاد سعد الجمل </strong></p>
+    <p>تم الإنشاء بواسطة شركة <strong><a href="https://www.facebook.com/profile.php?id=61563758474952&locale=ar_AR" target="_blank" >Creative Code Lab</a></strong></p>
+  </div>
+  <br>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
